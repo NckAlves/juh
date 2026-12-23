@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário, Júh! • Edição Especial Wrapped</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Montserrat e Plus Jakarta Sans (Estilo Geométrico Spotify Wrapped) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para ícones nítidos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            spotify: {
+              green: '#1ED760',
+              dark: '#0A0A0A',
+              card: '#161616',
+              pink: '#FF0055',
+              purple: '#8C1EFF',
+              blue: '#2E77D0',
+              orange: '#FF8C00',
+              yellow: '#FFE600'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos Customizados para a Estética Spotify Wrapped */
+    body {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-wrapped {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* Formas geométricas flutuantes estilo Wrapped */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(4deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.06); }
+    }
+
+    .animate-float {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 9s ease-in-out 2s infinite;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+
+    /* Barras de equalizador animado para os players */
+    @keyframes eqBar {
+      0%, 100% { height: 22%; }
+      50% { height: 100%; }
+    }
+
+    .eq-playing .bar-1 { animation: eqBar 0.55s ease-in-out infinite; }
+    .eq-playing .bar-2 { animation: eqBar 0.75s ease-in-out 0.15s infinite; }
+    .eq-playing .bar-3 { animation: eqBar 0.45s ease-in-out 0.3s infinite; }
+    .eq-playing .bar-4 { animation: eqBar 0.65s ease-in-out 0.1s infinite; }
+
+    /* Efeito Flip 3D para os 7 Cards */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Scroll Reveal suave */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Padrão de listras inclinadas estilo Spotify Wrapped */
+    .wrapped-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.06) 0px,
+        rgba(255, 255, 255, 0.06) 12px,
+        transparent 12px,
+        transparent 24px
+      );
+    }
+
+    /* Esconder barra de rolagem horizontal mantendo funcionalidade */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Input range estilizado para players */
+    input[type="range"].player-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.2);
+      height: 6px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    input[type="range"].player-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-spotify-green selection:text-black">
+
+  <!-- Canvas para Confetes Comemorativos -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Notificação Toast Flutuante (Substitui qualquer alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-neutral-900/95 border border-white/20 text-white px-5 py-3 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-6 pointer-events-none max-w-[92vw]">
+    <span id="toast-icon" class="text-spotify-green text-lg"><i class="fa-solid fa-circle-info"></i></span>
+    <span id="toast-message" class="text-sm font-medium">Mensagem</span>
+  </div>
+
+  <!-- Barra Superior Estilo Stories / Navegação Rápida -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-black/75 backdrop-blur-lg border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-spotify-green flex items-center justify-center text-black font-black text-sm shadow-lg shadow-spotify-green/30">
+          <i class="fa-brands fa-spotify text-lg"></i>
+        </div>
+        <span class="font-wrapped font-extrabold text-sm sm:text-base tracking-tight">
+          JÚH <span class="text-spotify-green">WRAPPED</span>
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-neutral-300">
+        <a href="#hero" class="hover:text-spotify-green transition">Início</a>
+        <a href="#momentos" class="hover:text-spotify-pink transition">Momentos</a>
+        <a href="#futuro" class="hover:text-spotify-purple transition">Futuro</a>
+        <a href="#sete-coisas" class="hover:text-spotify-orange transition">7 Coisas</a>
+        <a href="#quiz" class="hover:text-spotify-blue transition">Quiz</a>
+        <a href="#encerramento" class="hover:text-spotify-green transition">Mensagem</a>
+      </nav>
+
+      <a href="#quiz" class="px-3.5 py-1.5 rounded-full bg-white text-black font-wrapped font-extrabold text-xs uppercase tracking-wider hover:bg-spotify-green transition transform active:scale-95">
+        Jogar Quiz
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- #1 HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden bg-gradient-to-br from-[#0A0A0A] via-[#13091F] to-[#081A10]">
+    
+    <!-- Formas Geométricas Abstratas Estilo Spotify Wrapped -->
+    <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-spotify-green/25 blur-3xl animate-glow pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-28 w-80 h-80 sm:w-[30rem] sm:h-[30rem] rounded-full bg-spotify-pink/25 blur-3xl animate-glow pointer-events-none"></div>
+    
+    <!-- Blocos geométricos decorativos -->
+    <div class="hidden sm:block absolute top-28 left-10 w-24 h-24 rounded-3xl bg-spotify-pink rotate-12 opacity-80 animate-float pointer-events-none"></div>
+    <div class="hidden sm:block absolute bottom-24 right-12 w-32 h-16 rounded-full bg-spotify-green -rotate-12 opacity-80 animate-float-delayed pointer-events-none"></div>
+    <div class="absolute top-40 right-8 sm:right-24 w-14 h-14 rounded-full border-4 border-spotify-yellow/70 animate-float pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto w-full text-center">
+      <!-- Badge Edição Especial -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-6">
+        <span class="w-2 h-2 rounded-full bg-spotify-green animate-ping"></span>
+        <span class="font-wrapped font-extrabold text-xs sm:text-sm tracking-widest uppercase text-spotify-green">
+          2023 — 2026 • Edição Especial de Aniversário
+        </span>
+      </div>
+
+      <!-- Título Principal -->
+      <h1 class="font-wrapped font-black text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-tight mb-6">
+        Feliz Aniversário, <br class="sm:hidden" />
+        <span class="bg-gradient-to-r from-spotify-green via-spotify-yellow to-spotify-pink bg-clip-text text-transparent">
+          Júh!
+        </span>
+      </h1>
+
+      <!-- Subtítulo Emocionante -->
+      <p class="text-base sm:text-xl md:text-2xl text-neutral-200 max-w-2xl mx-auto font-medium leading-relaxed mb-10">
+        Hoje é um dia muito especial — o dia em que o mundo ficou mais bonito, mais leve, mais atrasado, ganhou um excesso de vermelho e ficou muito mais feliz. Preparei uma retrospectiva exclusiva para celebrar a sua vida e tudo o que vivemos juntos.
+      </p>
+
+      <!-- PLAYER #1: Música da Hero Section -->
+      <!-- =================================================================== -->
+      <!-- INSTRUÇÃO PARA INSERIR A MÚSICA #1:                                 -->
+      <!-- Substitua o atributo src="" na tag <audio id="audio-1"> abaixo pelo -->
+      <!-- caminho do seu arquivo MP3 (ex: src="musica1.mp3").                 -->
+      <!-- =================================================================== -->
+      <audio id="audio-1" preload="metadata" src="partida.mp3"></audio>
+
+      <div class="max-w-md mx-auto bg-neutral-900/90 border border-white/15 rounded-3xl p-5 shadow-2xl backdrop-blur-xl text-left transition hover:border-spotify-green/50">
+        <div class="flex items-center gap-4">
+          <!-- Capa do Álbum Estilizada -->
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-spotify-green via-emerald-500 to-teal-700 flex items-center justify-center shrink-0 shadow-lg overflow-hidden">
+            <div class="wrapped-stripes absolute inset-0"></div>
+            <i class="fa-solid fa-heart text-2xl sm:text-3xl text-black relative z-10"></i>
+          </div>
+
+          <!-- Info da Faixa -->
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[10px] font-wrapped font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-spotify-green/20 text-spotify-green">
+                Faixa #01 • Nossa Vibe
+              </span>
+              <!-- Equalizador visual -->
+              <div id="eq-1" class="flex items-end gap-0.5 h-3">
+                <span class="w-0.5 bg-spotify-green rounded-full h-1 bar-1"></span>
+                <span class="w-0.5 bg-spotify-green rounded-full h-2 bar-2"></span>
+                <span class="w-0.5 bg-spotify-green rounded-full h-1.5 bar-3"></span>
+                <span class="w-0.5 bg-spotify-green rounded-full h-2.5 bar-4"></span>
+              </div>
+            </div>
+            <h3 id="title-1" class="font-wrapped font-extrabold text-base sm:text-lg text-white truncate">
+              Nossa Música Especial
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-400 truncate">
+              Trilha Sonora • Para Júh
+            </p>
+          </div>
+
+          <!-- Botão Play/Pause -->
+          <button onclick="togglePlayer(1)" id="btn-play-1" aria-label="Tocar ou pausar música 1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-spotify-green text-black flex items-center justify-center text-lg sm:text-xl shadow-lg shadow-spotify-green/30 hover:scale-105 active:scale-95 transition shrink-0">
+            <i id="icon-play-1" class="fa-solid fa-play ml-0.5"></i>
+          </button>
+        </div>
+
+        <!-- Barra de Progresso -->
+        <div class="mt-4">
+          <input type="range" id="progress-1" value="0" min="0" max="100" oninput="seekPlayer(1, this.value)" class="w-full player-slider" />
+          <div class="flex justify-between text-[11px] font-semibold text-neutral-400 mt-1.5">
+            <span id="time-current-1">0:00</span>
+            <span id="status-1" class="text-neutral-500">Pronto para tocar</span>
+            <span id="time-total-1">0:00</span>
+          </div>
+        </div>
+
+        <!-- Opção discreta para carregar um MP3 localmente caso queira testar antes de editar o código -->
+        <!-- <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-neutral-400">
+          <span>Quer testar um áudio agora?</span>
+          <label class="cursor-pointer text-spotify-green hover:underline font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-upload"></i> Escolher arquivo
+            <input type="file" accept="audio/*" class="hidden" onchange="loadLocalAudio(1, this)" />
+          </label>
+        </div> -->
+      </div>
+
+      <!-- Seta para rolar -->
+      <div class="mt-12">
+        <a href="#momentos" class="inline-flex flex-col items-center gap-2 text-xs font-wrapped font-bold uppercase tracking-widest text-neutral-400 hover:text-white transition">
+          <span>Deslize para sua retrospectiva</span>
+          <i class="fa-solid fa-chevron-down animate-bounce text-spotify-green text-base"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- #2 MOMENTOS (LINHA DO TEMPO 2023–2026 + GALERIA INTERATIVA)           -->
+  <!-- ===================================================================== -->
+  <section id="momentos" class="reveal-section relative py-20 sm:py-28 px-4 bg-gradient-to-b from-[#160B28] via-[#1C0D26] to-[#0E0E12] border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Cabeçalho da Seção -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-spotify-pink/20 text-spotify-pink font-wrapped font-extrabold text-xs uppercase tracking-widest mb-4">
+          Capítulo 01 • Nossa História
+        </span>
+        <h2 class="font-wrapped font-black text-4xl sm:text-6xl leading-tight mb-4">
+          A melhor parte da <span class="text-spotify-pink">sua vida</span>
+        </h2>
+        <p class="text-neutral-300 text-base sm:text-lg">
+          De 2023 até 2026, cada capítulo ao seu lado virou o meu favorito.<br>
+          Sei que sua vida é muitor melho graças a mim. <br>
+          Clique nos anos abaixo para reviver a nossa linha do tempo.
+        </p>
+      </div>
+
+      <!-- LINHA DO TEMPO INTERATIVA (2023 - 2026) -->
+      <div class="mb-16">
+        <!-- Botões dos Anos -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-2xl mx-auto mb-8">
+          <button onclick="selectYear(2023)" id="year-btn-2023" class="year-tab py-3 sm:py-4 px-2 rounded-2xl font-wrapped font-black text-lg sm:text-2xl transition transform active:scale-95 bg-spotify-pink text-white shadow-lg shadow-spotify-pink/30">
+            2023
+          </button>
+          <button onclick="selectYear(2024)" id="year-btn-2024" class="year-tab py-3 sm:py-4 px-2 rounded-2xl font-wrapped font-black text-lg sm:text-2xl transition transform active:scale-95 bg-white/10 text-neutral-300 hover:bg-white/20">
+            2024
+          </button>
+          <button onclick="selectYear(2025)" id="year-btn-2025" class="year-tab py-3 sm:py-4 px-2 rounded-2xl font-wrapped font-black text-lg sm:text-2xl transition transform active:scale-95 bg-white/10 text-neutral-300 hover:bg-white/20">
+            2025
+          </button>
+          <button onclick="selectYear(2026)" id="year-btn-2026" class="year-tab py-3 sm:py-4 px-2 rounded-2xl font-wrapped font-black text-lg sm:text-2xl transition transform active:scale-95 bg-white/10 text-neutral-300 hover:bg-white/20">
+            2026
+          </button>
+        </div>
+
+        <!-- Card de Destaque do Ano Selecionado -->
+        <div id="year-display" class="max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-spotify-pink to-rose-700 text-white shadow-2xl relative overflow-hidden transition-all duration-500">
+          <div class="wrapped-stripes absolute inset-0 opacity-40 pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 text-xs font-wrapped font-extrabold uppercase tracking-wider mb-3">
+                <i class="fa-solid fa-sparkles"></i>
+                <span id="year-tag">O Começo de Tudo</span>
+              </div>
+              <h3 id="year-title" class="font-wrapped font-black text-3xl sm:text-4xl mb-3">
+                2023: O ponto de Partida
+              </h3>
+              <p id="year-desc" class="text-white/95 text-base sm:text-lg leading-relaxed">
+                O mundo deu uma chance pra nós dois quando tudo parecia se acabar. 
+                E nas voltas que o mundo deu, eu consegui te encontrar
+              </p>
+            </div>
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-black/20 backdrop-blur-sm flex items-center justify-center text-4xl sm:text-5xl shrink-0 self-end sm:self-center">
+              <span id="year-emoji">✨</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GALERIA INTERATIVA DE MOMENTOS -->
+      <!-- =================================================================== -->
+      <!-- INSTRUÇÃO PARA INSERIR AS FOTOS DA GALERIA DE MOMENTOS:             -->
+      <!-- Nos cards abaixo, basta trocar o atributo src="..." das tags <img>  -->
+      <!-- pelo caminho ou link das fotos de vocês! Você também pode clicar    -->
+      <!-- no botão "+ Trocar Foto" na tela para testar fotos direto do celular -->
+      <!-- =================================================================== -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-wrapped font-extrabold text-2xl sm:text-3xl text-white">
+              Galeria de Memórias <span class="text-spotify-pink">Top Hits</span>
+            </h3>
+            <p class="text-sm text-neutral-400">
+              Clique em qualquer foto para ampliar ou adicione suas fotos favoritas nos cards.
+            </p>
+          </div>
+          <span class="text-xs font-wrapped font-bold uppercase tracking-wider text-spotify-pink">
+            <i class="fa-solid fa-camera mr-1"></i> 6 Destaques
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="moments-gallery">
+          
+          <!-- Foto 1 -->
+          <div class="group relative rounded-3xl bg-neutral-900 border border-white/10 overflow-hidden shadow-xl hover:-translate-y-1.5 transition duration-300">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-neutral-800 relative">
+              <img id="moment-img-1" src="casamento01.jpg" alt="Momento 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, '2023 • O início da nossa história')" />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs font-wrapped font-extrabold text-spotify-pink">
+                The only exception
+              </div>
+              <label class="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/70 hover:bg-spotify-pink text-white text-xs font-bold cursor-pointer backdrop-blur-md transition" title="Carregar foto do dispositivo">
+                <i class="fa-solid fa-image"></i>
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('moment-img-1', this)" />
+              </label>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-wrapped font-bold text-base text-white">Primeiro Capítulo</h4>
+                <p class="text-xs text-neutral-400">Onde tudo começou a fazer sentido</p>
+              </div>
+              <button onclick="openLightbox(document.getElementById('moment-img-1').src, '2023 • Primeiro Capítulo')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-spotify-pink flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Foto 2 -->
+          <div class="group relative rounded-3xl bg-neutral-900 border border-white/10 overflow-hidden shadow-xl hover:-translate-y-1.5 transition duration-300">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-neutral-800 relative">
+              <img id="moment-img-2" src="iape.jpg" alt="Momento 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, '2024 • Risadas infinitas')" />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs font-wrapped font-extrabold text-spotify-purple">
+                Me and You
+              </div>
+              <label class="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/70 hover:bg-spotify-purple text-white text-xs font-bold cursor-pointer backdrop-blur-md transition" title="Carregar foto do dispositivo">
+                <i class="fa-solid fa-image"></i>
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('moment-img-2', this)" />
+              </label>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-wrapped font-bold text-base text-white">Risadas Infinitas</h4>
+                <p class="text-xs text-neutral-400">Os melhores rolês e momentos juntos</p>
+              </div>
+              <button onclick="openLightbox(document.getElementById('moment-img-2').src, '2024 • Risadas Infinitas')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-spotify-purple flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Foto 3 -->
+          <div class="group relative rounded-3xl bg-neutral-900 border border-white/10 overflow-hidden shadow-xl hover:-translate-y-1.5 transition duration-300">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-neutral-800 relative">
+              <img id="moment-img-3" src="janta02.jpg" alt="Momento 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, '2024 • Sintonia perfeita')" />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs font-wrapped font-extrabold text-spotify-green">
+                Deusa
+              </div>
+              <label class="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/70 hover:bg-spotify-green hover:text-black text-white text-xs font-bold cursor-pointer backdrop-blur-md transition" title="Carregar foto do dispositivo">
+                <i class="fa-solid fa-image"></i>
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('moment-img-3', this)" />
+              </label>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-wrapped font-bold text-base text-white">Sintonia Perfeita</h4>
+                <p class="text-xs text-neutral-400">Cada detalhe que me faz admirar você</p>
+              </div>
+              <button onclick="openLightbox(document.getElementById('moment-img-3').src, '2024 • Sintonia Perfeita')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-spotify-green hover:text-black flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Foto 4 -->
+          <div class="group relative rounded-3xl bg-neutral-900 border border-white/10 overflow-hidden shadow-xl hover:-translate-y-1.5 transition duration-300">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-neutral-800 relative">
+              <img id="moment-img-4" src="praia01.jpg" alt="Momento 4" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, '2025 • Nossas aventuras')" />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs font-wrapped font-extrabold text-spotify-blue">
+                Anjos
+              </div>
+              <label class="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/70 hover:bg-spotify-blue text-white text-xs font-bold cursor-pointer backdrop-blur-md transition" title="Carregar foto do dispositivo">
+                <i class="fa-solid fa-image"></i>
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('moment-img-4', this)" />
+              </label>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-wrapped font-bold text-base text-white">Nossas Aventuras</h4>
+                <p class="text-xs text-neutral-400">Colecionando histórias inesquecíveis</p>
+              </div>
+              <button onclick="openLightbox(document.getElementById('moment-img-4').src, '2025 • Nossas Aventuras')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-spotify-blue flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Foto 5 -->
+          <div class="group relative rounded-3xl bg-neutral-900 border border-white/10 overflow-hidden shadow-xl hover:-translate-y-1.5 transition duration-300">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-neutral-800 relative">
+              <img id="moment-img-5" src="escola.jpg" alt="Momento 5" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, '2025 • Meu lugar favorito')" />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs font-wrapped font-extrabold text-spotify-orange">
+                Primeiro Avião
+              </div>
+              <label class="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/70 hover:bg-spotify-orange text-white text-xs font-bold cursor-pointer backdrop-blur-md transition" title="Carregar foto do dispositivo">
+                <i class="fa-solid fa-image"></i>
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('moment-img-5', this)" />
+              </label>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-wrapped font-bold text-base text-white">Meu Lugar Favorito</h4>
+                <p class="text-xs text-neutral-400">Qualquer lugar quando estou com você</p>
+              </div>
+              <button onclick="openLightbox(document.getElementById('moment-img-5').src, '2025 • Meu Lugar Favorito')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-spotify-orange flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Foto 6 -->
+          <div class="group relative rounded-3xl bg-neutral-900 border border-white/10 overflow-hidden shadow-xl hover:-translate-y-1.5 transition duration-300">
+            <div class="aspect-[4/5] w-full overflow-hidden bg-neutral-800 relative">
+              <img id="moment-img-6" src="praia02.jpg" alt="Momento 6" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightbox(this.src, '2026 • Hoje e sempre')" />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs font-wrapped font-extrabold text-spotify-pink">
+                Sorte
+              </div>
+              <label class="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/70 hover:bg-spotify-pink text-white text-xs font-bold cursor-pointer backdrop-blur-md transition" title="Carregar foto do dispositivo">
+                <i class="fa-solid fa-image"></i>
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('moment-img-6', this)" />
+              </label>
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h4 class="font-wrapped font-bold text-base text-white">Hoje e Sempre</h4>
+                <p class="text-xs text-neutral-400">Celebrando você em 2026</p>
+              </div>
+              <button onclick="openLightbox(document.getElementById('moment-img-6').src, '2026 • Hoje e Sempre')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-spotify-pink flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- #3 FUTURO ("VEM AÍ..." + GALERIA FUTURA + PLAYER #2)                  -->
+  <!-- ===================================================================== -->
+  <section id="futuro" class="reveal-section relative py-20 sm:py-28 px-4 bg-gradient-to-br from-[#0A0F24] via-[#170B2E] to-[#0A0A0A] border-t border-white/10 overflow-hidden">
+    
+    <!-- Brilho Neon de Fundo -->
+    <div class="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[36rem] h-[36rem] rounded-full bg-spotify-purple/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto">
+      
+      <!-- Cabeçalho -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-spotify-purple/25 text-purple-300 font-wrapped font-extrabold text-xs uppercase tracking-widest mb-4">
+          Próximos Lançamentos • Spoiler Exclusivo
+        </span>
+        <h2 class="font-wrapped font-black text-4xl sm:text-6xl leading-tight mb-4">
+          Vem aí<span class="text-spotify-purple">...</span>
+        </h2>
+        <p class="text-neutral-300 text-base sm:text-lg">
+          Se a nossa retrospectiva até aqui já foi incrível, imagina tudo o que ainda vamos construir, viajar e viver juntos.
+        </p>
+      </div>
+
+      <!-- GALERIA DO FUTURO (Slots prontos para inserir fotos futuras) -->
+      <!-- =================================================================== -->
+      <!-- INSTRUÇÃO PARA INSERIR AS FOTOS DO FUTURO:                          -->
+      <!-- Substitua os src="" das imagens abaixo (#future-img-1 a 4) pelas    -->
+      <!-- fotos dos planos e sonhos de vocês!                                 -->
+      <!-- =================================================================== -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+        
+        <!-- Card Futuro 1 -->
+        <div class="rounded-3xl bg-white/5 border border-white/15 p-3 backdrop-blur-md hover:border-spotify-purple transition group">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-spotify-purple/40 to-indigo-900 relative flex items-center justify-center">
+            <img id="future-img-1" src="praia04.jpeg" alt="Futuro 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <label class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-[11px] font-bold cursor-pointer hover:bg-spotify-purple transition">
+              <i class="fa-solid fa-plus mr-1"></i> Foto
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('future-img-1', this)" />
+            </label>
+          </div>
+          <div class="pt-3 px-1">
+            <span class="text-[10px] font-wrapped font-extrabold uppercase tracking-wider text-purple-400">Spoiler 01</span>
+            <h4 class="font-wrapped font-bold text-base text-white">Nossas Próximas Viagens</h4>
+          </div>
+        </div>
+
+        <!-- Card Futuro 2 -->
+        <div class="rounded-3xl bg-white/5 border border-white/15 p-3 backdrop-blur-md hover:border-spotify-blue transition group">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-spotify-blue/40 to-slate-900 relative flex items-center justify-center">
+            <img id="future-img-2" src="londres.jpeg" alt="Futuro 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <label class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-[11px] font-bold cursor-pointer hover:bg-spotify-blue transition">
+              <i class="fa-solid fa-plus mr-1"></i> Foto
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('future-img-2', this)" />
+            </label>
+          </div>
+          <div class="pt-3 px-1">
+            <span class="text-[10px] font-wrapped font-extrabold uppercase tracking-wider text-blue-400">Spoiler 02</span>
+            <h4 class="font-wrapped font-bold text-base text-white">Nosso Canto em Londres</h4>
+          </div>
+        </div>
+
+        <!-- Card Futuro 3 -->
+        <div class="rounded-3xl bg-white/5 border border-white/15 p-3 backdrop-blur-md hover:border-spotify-pink transition group">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-spotify-pink/40 to-rose-950 relative flex items-center justify-center">
+            <img id="future-img-3" src="pizza.jpeg" alt="Futuro 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <label class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-[11px] font-bold cursor-pointer hover:bg-spotify-pink transition">
+              <i class="fa-solid fa-plus mr-1"></i> Foto
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('future-img-3', this)" />
+            </label>
+          </div>
+          <div class="pt-3 px-1">
+            <span class="text-[10px] font-wrapped font-extrabold uppercase tracking-wider text-pink-400">Spoiler 03</span>
+            <h4 class="font-wrapped font-bold text-base text-white">Mamma Mia, Pizza</h4>
+          </div>
+        </div>
+
+        <!-- Card Futuro 4 -->
+        <div class="rounded-3xl bg-white/5 border border-white/15 p-3 backdrop-blur-md hover:border-spotify-green transition group">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-spotify-green/40 to-emerald-950 relative flex items-center justify-center">
+            <img id="future-img-4" src="newyork.jpeg" alt="Futuro 4" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <label class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-[11px] font-bold cursor-pointer hover:bg-spotify-green hover:text-black transition">
+              <i class="fa-solid fa-plus mr-1"></i> Foto
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage('future-img-4', this)" />
+            </label>
+          </div>
+          <div class="pt-3 px-1">
+            <span class="text-[10px] font-wrapped font-extrabold uppercase tracking-wider text-spotify-green">Spoiler 04</span>
+            <h4 class="font-wrapped font-bold text-base text-white">Todos os Nossos Sonhos</h4>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PLAYER #2: Trilha Sonora do Futuro -->
+      <!-- =================================================================== -->
+      <!-- INSTRUÇÃO PARA INSERIR A MÚSICA #2:                                 -->
+      <!-- Substitua o atributo src="" na tag <audio id="audio-2"> abaixo pelo -->
+      <!-- caminho do seu segundo arquivo MP3 (ex: src="musica2.mp3").         -->
+      <!-- =================================================================== -->
+      <audio id="audio-2" preload="metadata" src="musica-sem-nome.mp3"></audio>
+
+      <div class="max-w-lg mx-auto rounded-3xl p-6 bg-gradient-to-r from-[#1E1035] to-[#132238] border border-purple-400/30 shadow-2xl">
+        <div class="flex items-center gap-4">
+          <!-- Capa Neon -->
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-spotify-purple via-fuchsia-600 to-spotify-blue flex items-center justify-center shrink-0 shadow-lg overflow-hidden">
+            <div class="wrapped-stripes absolute inset-0"></div>
+            <i class="fa-solid fa-rocket text-2xl sm:text-3xl text-white relative z-10"></i>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[10px] font-wrapped font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-spotify-purple/30 text-purple-200">
+                Faixa #02 • Sobre o tempo
+              </span>
+              <div id="eq-2" class="flex items-end gap-0.5 h-3">
+                <span class="w-0.5 bg-purple-400 rounded-full h-1 bar-1"></span>
+                <span class="w-0.5 bg-purple-400 rounded-full h-2 bar-2"></span>
+                <span class="w-0.5 bg-purple-400 rounded-full h-1.5 bar-3"></span>
+                <span class="w-0.5 bg-purple-400 rounded-full h-2.5 bar-4"></span>
+              </div>
+            </div>
+            <h3 id="title-2" class="font-wrapped font-extrabold text-base sm:text-lg text-white truncate">
+              Nós dois, todos os dias
+            </h3>
+            <p class="text-xs sm:text-sm text-purple-200/80 truncate">
+              Feat. Júh & Eu • Lançamento Contínuo
+            </p>
+          </div>
+
+          <button onclick="togglePlayer(2)" id="btn-play-2" aria-label="Tocar ou pausar música 2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-black flex items-center justify-center text-lg sm:text-xl shadow-lg hover:bg-purple-300 hover:scale-105 active:scale-95 transition shrink-0">
+            <i id="icon-play-2" class="fa-solid fa-play ml-0.5"></i>
+          </button>
+        </div>
+
+        <div class="mt-4">
+          <input type="range" id="progress-2" value="0" min="0" max="100" oninput="seekPlayer(2, this.value)" class="w-full player-slider" />
+          <div class="flex justify-between text-[11px] font-semibold text-purple-200/70 mt-1.5">
+            <span id="time-current-2">0:00</span>
+            <span id="status-2" class="text-purple-300/70">Pronto para tocar</span>
+            <span id="time-total-2">0:00</span>
+          </div>
+        </div>
+
+        <!-- <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-purple-200/75">
+          <span>Carregar segunda música local:</span>
+          <label class="cursor-pointer text-purple-300 hover:underline font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-upload"></i> Escolher arquivo
+            <input type="file" accept="audio/*" class="hidden" onchange="loadLocalAudio(2, this)" />
+          </label>
+        </div> -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- #4 7 COISAS QUE EU ODEIO EM VOCÊ (CARDS CLICÁVEIS COM FLIP 3D)        -->
+  <!-- ===================================================================== -->
+  <section id="sete-coisas" class="reveal-section py-20 sm:py-28 px-4 bg-[#0A0A0A] border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Cabeçalho -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-spotify-orange/20 text-spotify-orange font-wrapped font-extrabold text-xs uppercase tracking-widest mb-4">
+          Top 7 • Confissões Sinceras
+        </span>
+        <h2 class="font-wrapped font-black text-4xl sm:text-6xl leading-tight mb-4">
+          7 Coisas que eu <span class="text-spotify-orange">odeio</span> em você
+        </h2>
+        <p class="text-neutral-300 text-base sm:text-lg mb-6">
+          Toque em cada card para revelar a verdade por trás de cada uma dessas "reclamações".
+        </p>
+
+        <!-- Contador de Cards Revelados -->
+        <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-neutral-900 border border-white/15">
+          <i class="fa-solid fa-unlock-keyhole text-spotify-orange"></i>
+          <span class="font-wrapped font-extrabold text-sm">
+            Revelados: <span id="revealed-count" class="text-spotify-orange">0</span> / 7
+          </span>
+        </div>
+      </div>
+
+      <!-- Grid dos 7 Cards Interativos -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="hate-cards-grid">
+        <!-- Os cards serão renderizados via JavaScript para máxima limpeza e interatividade -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- #5 JOGO INTERATIVO (QUIZ ESTILO SPOTIFY WRAPPED)                      -->
+  <!-- ===================================================================== -->
+  <section id="quiz" class="reveal-section relative py-20 sm:py-28 px-4 bg-gradient-to-br from-[#082414] via-[#0D1B2A] to-[#0A0A0A] border-t border-white/10">
+    <div class="max-w-3xl mx-auto">
+      
+      <!-- Cabeçalho -->
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-spotify-green/20 text-spotify-green font-wrapped font-extrabold text-xs uppercase tracking-widest mb-4">
+          Desafio Wrapped • Sintonia Máxima
+        </span>
+        <h2 class="font-wrapped font-black text-4xl sm:text-5xl leading-tight mb-3">
+          O Quanto Você Conhece <span class="text-spotify-green">a Gente?</span>
+        </h2>
+        <p class="text-neutral-300 text-base">
+          Responda às 6 perguntas abaixo para desbloquear o seu selo oficial de sintonia!
+        </p>
+      </div>
+
+      <!-- Container Principal do Quiz -->
+      <div id="quiz-container" class="rounded-3xl bg-neutral-900/95 border border-white/15 p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
+        
+        <!-- Barra de Progresso do Quiz -->
+        <div class="flex items-center justify-between text-xs font-wrapped font-extrabold uppercase tracking-wider text-neutral-400 mb-3">
+          <span id="quiz-step-label">Pergunta 1 de 6</span>
+          <span id="quiz-score-label" class="text-spotify-green">Acertos: 0</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden mb-8">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-spotify-green to-spotify-blue transition-all duration-500" style="width: 16.66%"></div>
+        </div>
+
+        <!-- Área da Pergunta -->
+        <div id="quiz-question-area">
+          <h3 id="quiz-question-text" class="font-wrapped font-extrabold text-2xl sm:text-3xl text-white mb-6 leading-snug">
+            Carregando pergunta...
+          </h3>
+
+          <!-- Opções de Resposta -->
+          <div id="quiz-options" class="space-y-3.5">
+            <!-- Botões inseridos via JS -->
+          </div>
+
+          <!-- Caixa de Feedback após responder -->
+          <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl border text-sm sm:text-base font-medium">
+            <!-- Feedback inserido via JS -->
+          </div>
+
+          <!-- Botão Próxima Pergunta -->
+          <div class="mt-6 flex justify-end">
+            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3.5 rounded-full bg-spotify-green text-black font-wrapped font-black text-sm uppercase tracking-wider hover:scale-105 active:scale-95 transition shadow-lg shadow-spotify-green/25">
+              Próxima Pergunta <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tela de Resultado Final (Oculta até terminar) -->
+        <div id="quiz-result-area" class="hidden text-center py-4">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-spotify-green to-emerald-600 text-black text-4xl mb-5 shadow-xl">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <span class="block font-wrapped font-extrabold text-xs uppercase tracking-widest text-spotify-green mb-2">
+            Resultado Oficial • Júh Wrapped
+          </span>
+          <h3 id="quiz-final-title" class="font-wrapped font-black text-4xl sm:text-5xl mb-3">
+            100% Sintonia!
+          </h3>
+          <p id="quiz-final-score" class="text-xl font-bold text-white mb-3">
+            Você acertou 6 de 6 perguntas!
+          </p>
+          <p id="quiz-final-message" class="text-neutral-300 max-w-lg mx-auto mb-8 leading-relaxed">
+            Incrível! Você sabe cada detalhe da nossa história, dos nossos planos e até das nossas manias.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="restartQuiz()" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-wrapped font-bold text-xs uppercase tracking-wider transition">
+              <i class="fa-solid fa-rotate-right mr-1.5"></i> Jogar Novamente
+            </button>
+            <a href="#encerramento" class="px-6 py-3 rounded-full bg-spotify-green text-black font-wrapped font-extrabold text-xs uppercase tracking-wider hover:scale-105 transition">
+              Ver Mensagem Final <i class="fa-solid fa-heart ml-1.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- #6 PEQUENA MENSAGEM E ENCERRAMENTO                                    -->
+  <!-- ===================================================================== -->
+  <section id="encerramento" class="reveal-section relative py-24 sm:py-32 px-4 bg-[#0A0A0A] border-t border-white/10 overflow-hidden">
+    
+    <div class="max-w-3xl mx-auto">
+      <!-- Card Resumo Estilo Spotify Wrapped Compartilhável -->
+      <div class="relative rounded-[2.25rem] p-8 sm:p-12 bg-gradient-to-br from-spotify-green via-emerald-400 to-teal-300 text-black shadow-2xl overflow-hidden">
+        <div class="wrapped-stripes absolute inset-0 opacity-30 pointer-events-none"></div>
+        
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-4 mb-8">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-black text-spotify-green flex items-center justify-center">
+                <i class="fa-brands fa-spotify text-xl"></i>
+              </div>
+              <span class="font-wrapped font-black text-sm uppercase tracking-wider">
+                Wrapped • Edição Júh
+              </span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-black/15 font-wrapped font-extrabold text-xs uppercase">
+              2023 — 2026+
+            </span>
+          </div>
+
+          <h2 class="font-wrapped font-black text-3xl sm:text-5xl leading-tight mb-6">
+            Obrigado por ser a trilha sonora dos meus melhores dias.
+          </h2>
+
+          <p class="text-base sm:text-xl font-semibold leading-relaxed text-black/90 mb-8">
+            Júh, feliz aniversário! Que esse novo ciclo realize cada sonho seu — inclusive todos aqueles que a gente planeja juntos. Você é minha melhor companhia, minha risada favorita e o melhor presente que a vida me deu. Aproveite muito o seu dia, hoje e sempre! ❤️
+          </p>
+
+          <!-- Estatísticas Divertidas Estilo Wrapped -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
+            <div class="p-4 rounded-2xl bg-black/10 backdrop-blur-sm">
+              <span class="block text-xs font-wrapped font-extrabold uppercase opacity-75">Artista #1</span>
+              <span class="font-wrapped font-black text-lg sm:text-xl">Você, Júh</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/10 backdrop-blur-sm">
+              <span class="block text-xs font-wrapped font-extrabold uppercase opacity-75">Minutos Juntos</span>
+              <span class="font-wrapped font-black text-lg sm:text-xl">Infinitos ∞</span>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-black/10 backdrop-blur-sm">
+              <span class="block text-xs font-wrapped font-extrabold uppercase opacity-75">Próximo Destino</span>
+              <span class="font-wrapped font-black text-lg sm:text-xl">Londres 🇬🇧</span>
+            </div>
+          </div>
+
+          <!-- Botões de Ação Final -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="launchConfetti()" class="px-6 py-3.5 rounded-full bg-black text-white font-wrapped font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:scale-105 active:scale-95 transition shadow-lg">
+              🎉 Celebrar com Confetes
+            </button>
+            <button onclick="copyShareMessage()" class="px-6 py-3.5 rounded-full bg-white/90 hover:bg-white text-black font-wrapped font-extrabold text-xs sm:text-sm uppercase tracking-wider transition">
+              <i class="fa-solid fa-share-nodes mr-1.5"></i> Copiar Mensagem
+            </button>
+            <a href="#hero" class="px-5 py-3.5 rounded-full border-2 border-black/25 hover:border-black font-wrapped font-extrabold text-xs sm:text-sm uppercase tracking-wider transition">
+              <i class="fa-solid fa-arrow-up mr-1"></i> Topo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-center text-neutral-500 text-xs mt-10 font-medium">
+        Feito com muito carinho especialmente para o aniversário da Júh • Estilo Spotify Wrapped
+      </footer>
+    </div>
+  </section>
+
+  <!-- Modal Lightbox para Ampliar Fotos da Galeria -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-lg hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-neutral-900 border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/70 text-white hover:bg-spotify-pink flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Foto ampliada" class="w-full max-h-[75vh] object-contain bg-black" />
+      <div class="p-4 text-center">
+        <p id="lightbox-caption" class="font-wrapped font-bold text-white text-base"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: LÓGICA INTERATIVA COMPLETA                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. SISTEMA DE NOTIFICAÇÕES (TOAST)
+    // =========================================================================
+    let toastTimeout;
+    function showToast(message, iconClass = 'fa-solid fa-circle-info', colorClass = 'text-spotify-green') {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+
+      msgEl.textContent = message;
+      iconEl.className = `${colorClass} text-lg`;
+      iconEl.innerHTML = `<i class="${iconClass}"></i>`;
+
+      box.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 2. PLAYERS DE MÚSICA (COM SINCRONIZAÇÃO AUTOMÁTICA E FALLBACK AMIGÁVEL)
+    // =========================================================================
+    const players = {
+      1: {
+        audio: document.getElementById('audio-1'),
+        icon: document.getElementById('icon-play-1'),
+        eq: document.getElementById('eq-1'),
+        progress: document.getElementById('progress-1'),
+        currTime: document.getElementById('time-current-1'),
+        totalTime: document.getElementById('time-total-1'),
+        status: document.getElementById('status-1'),
+        title: document.getElementById('title-1')
+      },
+      2: {
+        audio: document.getElementById('audio-2'),
+        icon: document.getElementById('icon-play-2'),
+        eq: document.getElementById('eq-2'),
+        progress: document.getElementById('progress-2'),
+        currTime: document.getElementById('time-current-2'),
+        totalTime: document.getElementById('time-total-2'),
+        status: document.getElementById('status-2'),
+        title: document.getElementById('title-2')
+      }
+    };
+
+    function formatTime(sec) {
+      if (isNaN(sec) || !isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // Configura eventos de tempo para ambos os players
+    [1, 2].forEach(id => {
+      const p = players[id];
+      p.audio.addEventListener('loadedmetadata', () => {
+        p.totalTime.textContent = formatTime(p.audio.duration);
+        p.status.textContent = 'Faixa carregada';
+      });
+
+      p.audio.addEventListener('timeupdate', () => {
+        if (p.audio.duration) {
+          const pct = (p.audio.currentTime / p.audio.duration) * 100;
+          p.progress.value = pct;
+          p.currTime.textContent = formatTime(p.audio.currentTime);
+        }
+      });
+
+      p.audio.addEventListener('ended', () => {
+        p.icon.className = 'fa-solid fa-play ml-0.5';
+        p.eq.classList.remove('eq-playing');
+        p.status.textContent = 'Finalizada';
+      });
+    });
+
+    function pausePlayer(id) {
+      const p = players[id];
+      if (!p.audio.paused) {
+        p.audio.pause();
+      }
+      p.icon.className = 'fa-solid fa-play ml-0.5';
+      p.eq.classList.remove('eq-playing');
+    }
+
+    function togglePlayer(id) {
+      const p = players[id];
+      const otherId = id === 1 ? 2 : 1;
+
+      // Pausa automaticamente o outro player
+      pausePlayer(otherId);
+
+      // Verifica se há um arquivo de áudio configurado no src
+      const hasSrc = p.audio.getAttribute('src') && p.audio.getAttribute('src').trim() !== '';
+      if (!hasSrc) {
+        showToast('Nenhuma música vinculada ainda! Use "Escolher arquivo" ou insira o MP3 no código.', 'fa-solid fa-music', 'text-spotify-yellow');
+        return;
+      }
+
+      if (p.audio.paused) {
+        p.audio.play().then(() => {
+          p.icon.className = 'fa-solid fa-pause';
+          p.eq.classList.add('eq-playing');
+          p.status.textContent = 'Tocando agora';
+        }).catch(() => {
+          showToast('Não foi possível reproduzir o arquivo de áudio.', 'fa-solid fa-triangle-exclamation', 'text-spotify-pink');
+        });
+      } else {
+        pausePlayer(id);
+        p.status.textContent = 'Pausado';
+      }
+    }
+
+    function seekPlayer(id, value) {
+      const p = players[id];
+      if (p.audio.duration) {
+        p.audio.currentTime = (value / 100) * p.audio.duration;
+      }
+    }
+
+    function loadLocalAudio(id, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const p = players[id];
+      p.audio.src = url;
+      p.title.textContent = file.name.replace(/\.[^/.]+$/, "");
+      p.status.textContent = 'Pronto para tocar';
+      showToast(`Música "${p.title.textContent}" carregada! Clique no Play.`, 'fa-solid fa-circle-check', 'text-spotify-green');
+    }
+
+    // =========================================================================
+    // 3. LINHA DO TEMPO INTERATIVA (2023 - 2026)
+    // =========================================================================
+    const timelineData = {
+      2023: {
+        tag: 'O Começo de Tudo',
+        title: '2023: O ponto de Partida',
+        desc: 'O mundo deu uma chance pra nós dois quando tudo parecia se acabar. E nas voltas que o mundo deu, eu consegui te encontrar.',
+        emoji: '✨',
+        gradient: 'from-spotify-pink to-rose-700',
+        btnBg: 'bg-spotify-pink'
+      },
+      2024: {
+        tag: 'Sintonia Crescendo',
+        title: '2024: Sem nome pra descrever nós dois',
+        desc: 'Já tive traumas irreparáveis e uma alegria irretocável. Mas como você, eu nunca tive ninguém',
+        emoji: '🔥',
+        gradient: 'from-spotify-purple to-indigo-700',
+        btnBg: 'bg-spotify-purple'
+      },
+      2025: {
+        tag: 'Parceria Inabalável',
+        title: '2025: Só vou se você for',
+        desc: 'Naõ deixa eu ir embora, pois não é hora de dar adeus. O teu caminho é pra sempre entrelaçado com meu.',
+        emoji: '🚀',
+        gradient: 'from-spotify-blue to-cyan-700',
+        btnBg: 'bg-spotify-blue'
+      },
+      2026: {
+        tag: 'Edição Especial • Hoje',
+        title: '2026: Celebrando a sua vida!',
+        desc: 'Sempre estarei do seu lado pra ajudar, pra te ouvir reclamar.',
+        emoji: '🎂',
+        gradient: 'from-spotify-green to-emerald-700',
+        btnBg: 'bg-spotify-green'
+      }
+    };
+
+    function selectYear(year) {
+      const data = timelineData[year];
+      const display = document.getElementById('year-display');
+
+      // Atualiza estilos dos botões
+      [2023, 2024, 2025, 2026].forEach(y => {
+        const btn = document.getElementById(`year-btn-${y}`);
+        if (y === year) {
+          btn.className = `year-tab py-3 sm:py-4 px-2 rounded-2xl font-wrapped font-black text-lg sm:text-2xl transition transform scale-105 ${timelineData[y].btnBg} ${y === 2026 ? 'text-black' : 'text-white'} shadow-lg`;
+        } else {
+          btn.className = 'year-tab py-3 sm:py-4 px-2 rounded-2xl font-wrapped font-black text-lg sm:text-2xl transition transform active:scale-95 bg-white/10 text-neutral-300 hover:bg-white/20';
+        }
+      });
+
+      // Atualiza conteúdo do card com micro-animação
+      display.style.opacity = '0.6';
+      display.style.transform = 'scale(0.98)';
+
+      setTimeout(() => {
+        display.className = `max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 bg-gradient-to-br ${data.gradient} ${year === 2026 ? 'text-black' : 'text-white'} shadow-2xl relative overflow-hidden transition-all duration-500`;
+        document.getElementById('year-tag').textContent = data.tag;
+        document.getElementById('year-title').textContent = data.title;
+        document.getElementById('year-desc').textContent = data.desc;
+        document.getElementById('year-emoji').textContent = data.emoji;
+        display.style.opacity = '1';
+        display.style.transform = 'scale(1)';
+      }, 160);
+    }
+
+    // =========================================================================
+    // 4. GALERIA: PREVIEW LOCAL E LIGHTBOX
+    // =========================================================================
+    function previewLocalImage(imgId, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById(imgId).src = url;
+      showToast('Foto atualizada com sucesso!', 'fa-solid fa-camera-retro', 'text-spotify-pink');
+    }
+
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 5. SEÇÃO #4: 7 COISAS QUE EU ODEIO EM VOCÊ (CARDS FLIP 3D)
+    // =========================================================================
+    const sevenThings = [
+      {
+        num: '01',
+        title: 'Seu cabelo',
+        icon: 'fa-solid fa-wand-magic-sparkles',
+        color: 'from-spotify-pink to-rose-600',
+        reveal: 'Odeio o jeito como ele tem vida própria, como fica lindo de qualquer jeito e como eu nunca consigo parar de reparar nele.'
+      },
+      {
+        num: '02',
+        title: 'Gastar todo o tempo da minha noite',
+        icon: 'fa-solid fa-moon',
+        color: 'from-spotify-purple to-indigo-600',
+        reveal: 'Odeio como 5 minutos conversando com você viram 3 horas num piscar de olhos e eu nunca quero que a noite acabe.'
+      },
+      {
+        num: '03',
+        title: 'Seu gosto musical',
+        icon: 'fa-solid fa-headphones',
+        color: 'from-spotify-blue to-cyan-600',
+        reveal: 'Odeio como as músicas que você ouve acabam grudando na minha cabeça e virando automaticamente a trilha sonora dos meus dias.'
+      },
+      {
+        num: '04',
+        title: 'Você vestindo minhas roupas',
+        icon: 'fa-solid fa-shirt',
+        color: 'from-spotify-orange to-amber-600',
+        reveal: 'Odeio o fato de que todas as minhas camisetas e moletons ficam mil vezes mais bonitos em você do que em mim (e eu nunca mais recupero).'
+      },
+      {
+        num: '05',
+        title: 'Seu sorriso (e seu batom)',
+        icon: 'fa-solid fa-face-smile-beam',
+        color: 'from-rose-500 to-pink-600',
+        reveal: 'Odeio como um único sorriso seu desmonta qualquer dia difícil meu em segundos — e como esse batom combina perfeitamente com você.'
+      },
+      {
+        num: '06',
+        title: 'Criar jogos com você',
+        icon: 'fa-solid fa-gamepad',
+        color: 'from-spotify-green to-emerald-600',
+        reveal: 'Odeio o quanto é divertido inventar ideias, testar mecânicas e rir com você, fazendo qualquer projeto parecer a melhor diversão do mundo.'
+      },
+      {
+        num: '07',
+        title: 'Você sempre comigo',
+        icon: 'fa-solid fa-heart',
+        color: 'from-fuchsia-600 to-purple-700',
+        reveal: 'Odeio ter me acostumado tanto com a sua presença que, quando você não está por perto, parece que falta a melhor parte do meu dia.'
+      }
+    ];
+
+    const revealedSet = new Set();
+
+    function renderHateCards() {
+      const grid = document.getElementById('hate-cards-grid');
+      grid.innerHTML = sevenThings.map((item, idx) => `
+        <div onclick="flipCard(${idx})" id="hate-card-${idx}" class="flip-card perspective-1000 h-64 sm:h-72 cursor-pointer select-none ${idx === 6 ? 'sm:col-span-2 lg:col-span-1' : ''}">
+          <div class="flip-card-inner">
+            
+            <!-- FRENTE DO CARD -->
+            <div class="flip-card-front bg-neutral-900 border border-white/15 p-6 flex flex-col justify-between hover:border-white/40 transition shadow-xl">
+              <div class="flex items-center justify-between">
+                <span class="font-wrapped font-black text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-white/10 text-neutral-300">
+                  Motivo #${item.num}
+                </span>
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-white shadow-md">
+                  <i class="${item.icon}"></i>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-wrapped font-black text-2xl text-white leading-snug mb-2">
+                  ${item.title}
+                </h3>
+                <p class="text-xs font-wrapped font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-hand-pointer text-spotify-orange"></i> Toque para revelar
+                </p>
+              </div>
+            </div>
+
+            <!-- VERSO DO CARD (REVELAÇÃO) -->
+            <div class="flip-card-back bg-gradient-to-br ${item.color} p-6 flex flex-col justify-between text-white shadow-2xl relative overflow-hidden">
+              <div class="wrapped-stripes absolute inset-0 opacity-25 pointer-events-none"></div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="font-wrapped font-black text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-black/25">
+                  A Verdade #${item.num}
+                </span>
+                <i class="fa-solid fa-heart text-white/90"></i>
+              </div>
+
+              <p class="relative z-10 font-semibold text-base sm:text-lg leading-relaxed">
+                "${item.reveal}"
+              </p>
+
+              <span class="relative z-10 text-[11px] font-wrapped font-bold uppercase tracking-wider opacity-80">
+                Toque novamente para virar
+              </span>
+            </div>
+
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipCard(idx) {
+      const card = document.getElementById(`hate-card-${idx}`);
+      card.classList.toggle('flipped');
+
+      if (!revealedSet.has(idx)) {
+        revealedSet.add(idx);
+        document.getElementById('revealed-count').textContent = revealedSet.size;
+        if (revealedSet.size === 7) {
+          showToast('Você revelou todas as 7 coisas!Spoiler: eu amo cada uma delas ❤️', 'fa-solid fa-heart', 'text-spotify-pink');
+          launchConfetti();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. SEÇÃO #5: QUIZ INTERATIVO (PERGUNTAS EXATAS DO PROMPT)
+    // =========================================================================
+    const quizQuestions = [
+      {
+        question: 'Qual o primeiro filme que assistimos juntos?',
+        options: ['Amor e outras Drogas', 'Senhor dos Anéis', 'Homem Aranha'],
+        correctIndex: 0,
+        funFact: 'Clássico absoluto! "Amor e outras Drogas" marcou a nossa estreia juntos.'
+      },
+      {
+        question: 'Qual será o nome da nossa filha?',
+        options: ['Sophia', 'Maria', 'Galadriel'],
+        correctIndex: 0,
+        funFact: 'Sophia! Já está decidido e aprovado.'
+      },
+      {
+        question: 'Qual monster mais combina com a gente?',
+        options: ['Rio', 'Watermelon', 'Ultra'],
+        correctIndex: 2,
+        funFact: 'Monster Ultra! A energia oficial da nossa dupla.'
+      },
+      {
+        question: 'Qual o presente oficial que damos para quem casa?',
+        options: ['Taças de cristal', 'Filtro de última geração', 'Tapetes de banheiro'],
+        correctIndex: 1,
+        funFact: 'Filtro de última geração! Porque nada supera água purificada de qualidade.'
+      },
+      {
+        question: 'Em qual cidade vamos morar?',
+        options: ['Sanharó', 'Osasco', 'Londres'],
+        correctIndex: 2,
+        funFact: 'Londres! Já preparando o guarda-chuva e o sotaque britânico.'
+      },
+      {
+        question: 'Quantas vezes perguntei no whatsapp se você iria demorar?',
+        options: ['5 vezes', '9 vezes', '11 vezes'],
+        correctIndex: 0,
+        funFact: 'Exatamente 5 vezes! Contadas no histórico oficial.'
+      }
+    ];
+
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let hasAnsweredCurrent = false;
+
+    function loadQuestion() {
+      hasAnsweredCurrent = false;
+      const q = quizQuestions[currentQIndex];
+
+      document.getElementById('quiz-step-label').textContent = `Pergunta ${currentQIndex + 1} de ${quizQuestions.length}`;
+      document.getElementById('quiz-score-label').textContent = `Acertos: ${quizScore}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQIndex + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optionsContainer = document.getElementById('quiz-options');
+      const letters = ['A', 'B', 'C'];
+
+      optionsContainer.innerHTML = q.options.map((opt, idx) => `
+        <button onclick="selectQuizOption(${idx})" id="opt-btn-${idx}" class="w-full text-left p-4 sm:p-5 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/15 transition flex items-center gap-4 group active:scale-[0.99]">
+          <span class="w-9 h-9 rounded-xl bg-white/10 group-hover:bg-spotify-green group-hover:text-black font-wrapped font-black text-sm flex items-center justify-center shrink-0 transition">
+            ${letters[idx]}
+          </span>
+          <span class="font-bold text-base sm:text-lg text-white flex-1">${opt}</span>
+          <span id="opt-icon-${idx}" class="text-lg"></span>
+        </button>
+      `).join('');
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const q = quizQuestions[currentQIndex];
+      const isCorrect = selectedIdx === q.correctIndex;
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      // Estiliza opções
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        const icon = document.getElementById(`opt-icon-${idx}`);
+        btn.disabled = true;
+
+        if (idx === q.correctIndex) {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl bg-spotify-green/20 border-2 border-spotify-green flex items-center gap-4';
+          icon.innerHTML = '<i class="fa-solid fa-circle-check text-spotify-green"></i>';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl bg-rose-500/20 border-2 border-rose-500 flex items-center gap-4';
+          icon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-400"></i>';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      if (isCorrect) {
+        quizScore++;
+        document.getElementById('quiz-score-label').textContent = `Acertos: ${quizScore}`;
+        feedbackEl.className = 'mt-6 p-4 rounded-2xl border border-spotify-green/40 bg-spotify-green/10 text-emerald-200 text-sm sm:text-base font-medium';
+        feedbackEl.innerHTML = `<strong class="text-spotify-green font-wrapped">Acertou em cheio!</strong> ${q.funFact}`;
+      } else {
+        feedbackEl.className = 'mt-6 p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm sm:text-base font-medium';
+        feedbackEl.innerHTML = `<strong class="text-rose-400 font-wrapped">Quase lá!</strong> A resposta certa era <u>${q.options[q.correctIndex]}</u>. ${q.funFact}`;
+      }
+
+      feedbackEl.classList.remove('hidden');
+      nextBtn.innerHTML = currentQIndex === quizQuestions.length - 1
+        ? 'Ver Meu Resultado <i class="fa-solid fa-trophy ml-2"></i>'
+        : 'Próxima Pergunta <i class="fa-solid fa-arrow-right ml-2"></i>';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < quizQuestions.length - 1) {
+        currentQIndex++;
+        loadQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-question-area').classList.add('hidden');
+      const resultArea = document.getElementById('quiz-result-area');
+      resultArea.classList.remove('hidden');
+
+      const pct = Math.round((quizScore / quizQuestions.length) * 100);
+      document.getElementById('quiz-final-title').textContent = `${pct}% Sintonia!`;
+      document.getElementById('quiz-final-score').textContent = `Você acertou ${quizScore} de ${quizQuestions.length} perguntas!`;
+
+      let msg = '';
+      if (quizScore === 6) {
+        msg = 'Gabaritou! Você conhece cada detalhe da nossa história, dos nossos sonhos em Londres e até das 5 mensagens no WhatsApp. Par perfeito!';
+      } else if (quizScore >= 4) {
+        msg = 'Mandou muito bem! Nossa sintonia é digna de topo das paradas do Spotify Wrapped!';
+      } else {
+        msg = 'Valeu a diversão! O que importa é que temos a vida inteira para criar muitas outras memórias juntos.';
+      }
+      document.getElementById('quiz-final-message').textContent = msg;
+      launchConfetti();
+    }
+
+    function restartQuiz() {
+      currentQIndex = 0;
+      quizScore = 0;
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      document.getElementById('quiz-question-area').classList.remove('hidden');
+      loadQuestion();
+    }
+
+    // =========================================================================
+    // 7. COPIAR MENSAGEM FINAL (COMPATÍVEL COM IFRAME VIA execCommand)
+    // =========================================================================
+    function copyShareMessage() {
+      const text = '🎉 Feliz Aniversário, Júh! Acabei de ver a nossa Retrospectiva Especial estilo Spotify Wrapped (2023–2026)! ❤️✨';
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Mensagem copiada para a área de transferência!', 'fa-solid fa-check', 'text-spotify-green');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.', 'fa-solid fa-circle-info', 'text-spotify-yellow');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 8. CONFETES COMEMORATIVOS (CANVAS LEVE E RESPONSIVO)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti() {
+      const colors = ['#1ED760', '#FF0055', '#8C1EFF', '#2E77D0', '#FFE600', '#FF8C00'];
+      for (let i = 0; i < 120; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 200,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.y > confettiCanvas.height + 30) {
+          confettiParticles.splice(idx, 1);
+        }
+      });
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // =========================================================================
+    // 9. SCROLL REVEAL & INICIALIZAÇÃO
+    // =========================================================================
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHateCards();
+      loadQuestion();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
